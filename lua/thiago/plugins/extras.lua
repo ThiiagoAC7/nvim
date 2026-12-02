@@ -2,6 +2,7 @@ return {
 
 	{
 		"lervag/vimtex",
+		tag = "v2.17", -- VimTeX requires Vim version 9.2 or Neovim version 0.12.4. older versions remain at the v2.17 tag
 		init = function()
 			vim.g.vimtex_view_method = "zathura"
 			-- vim.g.vimtex_quickfix_mode = 0 -- dont open quickfix window automatically

@@ -18,6 +18,9 @@ vim.opt.incsearch = true
 
 vim.opt.termguicolors = true
 
+vim.opt.title = true
+vim.opt.titlestring = "%t"
+
 vim.opt.showtabline = 2
 
 vim.opt.signcolumn = "yes"
