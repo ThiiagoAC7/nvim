@@ -1,8 +1,13 @@
 return {
 	{
 		-- navigation between nvim/wezterm splits
-		"mrjones2014/smart-splits.nvim",
+		"smart-splits-nvim/smart-splits.nvim",
+		branch = "v3",
 		lazy = false,
+		opts = { mux = { backend = "smart-splits-backend-wezterm" } },
+		dependencies = {
+			{ "smart-splits-nvim/backend-wezterm", opts = { cli_path = "wezterm" } },
+		},
 		keys = {
             -- stylua: ignore start
             -- Resizing splits
