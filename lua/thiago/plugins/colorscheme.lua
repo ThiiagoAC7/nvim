@@ -44,7 +44,11 @@ return {
 			transparent_mode = true,
 		},
 		init = function()
-			vim.cmd.colorscheme("gruvbox")
+			local theme = require("thiago.colorscheme")
+			if not pcall(vim.cmd.colorscheme, theme.load()) then
+				vim.notify("saved colorscheme is gone, using gruvbox", vim.log.levels.WARN)
+				vim.cmd.colorscheme("gruvbox")
+			end
 		end,
 	},
 
@@ -80,5 +84,20 @@ return {
 		-- init = function()
 		-- 	vim.cmd.colorscheme("rose-pine")
 		-- end,
+	},
+
+	{
+		"ember-theme/nvim",
+		name = "ember",
+		priority = 1000,
+		opts = {
+			transparent = true,
+			-- ember ignores its `styles` option, so italics are stripped here
+			on_highlights = function(highlights)
+				for _, hl in pairs(highlights) do
+					hl.italic = nil
+				end
+			end,
+		},
 	},
 }

@@ -19,6 +19,7 @@ return {
 	config = function()
 		local telescope = require("telescope")
 		local actions = require("telescope.actions")
+		local action_state = require("telescope.actions.state")
 
 		local picker_theme = {
 			-- theme = "dropdown",
@@ -68,5 +69,24 @@ return {
 		vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "[F]ind [K]eymaps" })
 		vim.keymap.set("n", "<leader>fo", builtin.oldfiles, { desc = "[F]ind [O]ld files" })
 		vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "[F]ind [B]uffers" })
+		vim.keymap.set("n", "<leader>fc", function()
+			local theme = require("thiago.colorscheme")
+			builtin.colorscheme({
+				enable_preview = true,
+				ignore_builtins = true,
+				attach_mappings = function(prompt_bufnr, map)
+					local function select()
+						local entry = action_state.get_selected_entry()
+						actions.close(prompt_bufnr)
+						if entry then
+							vim.cmd.colorscheme(entry.value)
+							theme.save(entry.value)
+						end
+					end
+					map({ "i", "n" }, "<CR>", select)
+					return true
+				end,
+			})
+		end, { desc = "[F]ind [C]olorschemes" })
 	end,
 }
