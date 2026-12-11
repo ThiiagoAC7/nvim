@@ -21,7 +21,7 @@ return {
 				auto_install = true,
 				highlight = {
 					enable = true,
-					additional_vim_regex_highlighting = { "markdown", "latex" },
+					additional_vim_regex_highlighting = { "latex" },
                     disable = { "latex" },
 				},
 				indent = {
